@@ -27,7 +27,6 @@
 
         /* Basics */
         *, *::before, *::after { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
         body { margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: 17px; line-height: 1.6; color: var(--ink); background: var(--white); }
         h1, h2, h3, p, ol, pre { margin: 0; }
         h1, h2 { font-weight: 800; }
@@ -58,8 +57,8 @@
         .opening { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
         .opening h1 { flex: none; }
         .floating { flex: 0 1 330px; min-width: 0; text-align: center; }
-        .drift { position: relative; transform: translate(var(--x, 0), var(--y, 0)); }
-        .shape { display: block; width: 100%; overflow: visible; stroke-width: 14; stroke-linejoin: round; cursor: pointer; }
+        .drift { position: relative; }
+        .shape { display: block; width: 100%; overflow: visible; stroke-width: 14; stroke-linejoin: round; }
         #shapeBack { fill: var(--ink); stroke: var(--ink); }
         #shapeFront { fill: var(--front, var(--white)); stroke: var(--front, var(--white)); }
         .token { position: absolute; font: 500 clamp(20px, 2.4vw, 32px)/1 'Spline Sans Mono', monospace; white-space: pre; pointer-events: none; }
@@ -183,14 +182,14 @@
         #journey { background: var(--violet); color: var(--white); }
         #journey .wrap { padding-block: 80px; }
         #journey a:focus-visible { outline-color: var(--gold); }
-        .journey { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 48px; padding: 0; list-style: none; }
-        .journey li { position: relative; padding: 62px 32px 0 0; line-height: 1.55; }
+        .journey { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 48px; padding: 0; list-style: none; }
+        .journey li { position: relative; padding: 62px clamp(14px, 2vw, 28px) 0 0; line-height: 1.55; }
         .journey li::before { content: ''; position: absolute; top: 14px; left: 18px; right: -18px; height: 12px; background: var(--gold); }
         .journey li:last-child::before { display: none; }
         .journey li::after { content: ''; position: absolute; top: 0; left: 0; width: 40px; height: 40px; border: 8px solid var(--white); border-radius: 50%; background: var(--violet); }
         .journey li:last-child::after { background: var(--gold); }
         .journey .when { font-size: 18px; line-height: 1.4; }
-        .journey h3 { margin: 2px 0 8px; font-size: 27px; line-height: 1.1; }
+        .journey h3 { margin: 2px 0 8px; font-size: clamp(17px, 2.35vw, 27px); line-height: 1.1; }
         .journey li:last-child h3 { color: var(--gold); }
 
         /* Contact */
@@ -207,68 +206,7 @@
         .status:empty { display: none; }
         .status { padding: 14px 18px; border: 2px solid var(--gold); border-radius: 14px; }
 
-        /* Motion: only for visitors who haven't asked for less of it. The script adds "motion" to <html>. */
-        .word, .voice span { display: inline-block; }
-
-        @media (prefers-reduced-motion: no-preference) {
-            .word { animation: rise 0.7s calc(var(--n) * 90ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-            .voice span { animation: speak 0.9s calc(650ms + var(--i) * 70ms) ease-in-out; }
-            .voice.rest span { animation: none; }
-            .voice.again span { animation: speak-again 0.9s calc(var(--i) * 70ms) ease-in-out; }
-            .phrase, .send { transition: transform 0.2s, color 0.35s; }
-            .choices button { transition: transform 0.2s, background 0.2s; }
-            .choices button:active { transform: scale(0.96); }
-            .talk p { animation: pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards; }
-            .talk .ai { animation-delay: 0.45s; }
-            .push span { transition: transform 0.25s; }
-            .photos li { transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.3s; }
-            .steps li::before, .steps li::after { transition: background 0.4s; }
-            .ticket li { animation: pop 0.3s backwards; }
-            .pill.ready { transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1), height 0.5s; }
-            .drift { transition: transform 0.6s ease-out; }
-            #shapeFront { transition: fill 0.8s, stroke 0.8s; }
-            .shape { animation: float 7s ease-in-out infinite alternate; }
-            .token { animation: float-token 5s ease-in-out infinite alternate; }
-            .token:nth-of-type(2) { animation-duration: 6.5s; animation-delay: -3s; }
-            .token:nth-of-type(3) { animation-duration: 8s; animation-delay: -5s; }
-            #about img { animation: photo 9s ease-in-out infinite alternate; }
-            .phrase[aria-pressed="false"]:hover { transform: translateX(8px); }
-            .send:hover { transform: translateY(-3px); }
-            .phrase:active, .send:active { transform: scale(0.97); }
-
-            .motion .glyph:not(.seen) :is(.bar, .up, .down, .lids) { transform: scale(0.05); }
-            .motion .glyph:not(.seen) :is(.tick, .line) { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
-            .seen .bar { animation: bar 1.6s calc(var(--i) * 80ms) ease-in-out backwards; }
-            .seen :is(.up, .down) { animation: grow 0.7s calc(var(--i) * 160ms) cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-            .seen .lids { animation: open 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
-            .seen .iris { animation: look 2s 0.5s ease-in-out; }
-            .seen .tick { stroke-dasharray: 1; animation: draw 0.4s calc(var(--i) * 350ms) ease-out backwards; }
-            .seen .line { stroke-dasharray: 1; animation: draw 0.4s calc(150ms + var(--i) * 350ms) ease-out backwards; }
-
-            .motion .journey li::before { transform: scaleX(var(--drawn, 0)); transform-origin: left; }
-            .motion .journey li:not(.reached)::after { transform: scale(0.55); }
-            .motion .journey li::after { transition: transform 0.45s cubic-bezier(0.3, 1.9, 0.5, 1); }
-        }
-
-        @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(0.94); } }
-        @keyframes float { from { transform: translateY(10px) rotate(-4deg); } to { transform: translateY(-14px) rotate(4deg); } }
-        @keyframes float-token { from { transform: translate(-6px, 14px) rotate(-10deg); } to { transform: translate(8px, -16px) rotate(10deg); } }
-        @keyframes photo {
-            0% { border-radius: 28px; transform: translateY(6px); }
-            50% { border-radius: 46% 54% 38% 62% / 40% 36% 64% 60%; }
-            100% { border-radius: 58% 42% 56% 44% / 38% 52% 48% 62%; transform: translateY(-10px); }
-        }
-        @keyframes rise { from { transform: translateY(0.6em) rotate(4deg); opacity: 0; } }
-        @keyframes speak { 25% { transform: translateY(-0.13em) scaleY(1.12); } 60% { transform: translateY(0.05em) scaleY(0.95); } }
-        @keyframes speak-again { 25% { transform: translateY(-0.13em) scaleY(1.12); } 60% { transform: translateY(0.05em) scaleY(0.95); } }
-        @keyframes bar { 0% { transform: scaleY(0.1); } 25% { transform: scaleY(1.1); } 45% { transform: scaleY(0.4); } 65% { transform: scaleY(1.05); } 82% { transform: scaleY(0.7); } }
-        @keyframes grow { from { transform: scaleX(0); } }
-        @keyframes open { from { transform: scaleY(0.05); } }
-        @keyframes look { 20%, 35% { transform: translateX(-34px); } 55%, 75% { transform: translateX(34px); } }
-        @keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
-
         @media (max-width: 760px) {
-            .motion .journey li::before { transform: scaleY(var(--drawn, 0)); transform-origin: top; }
             .show { grid-template-columns: minmax(0, 1fr); }
             .show .about-it { order: -1; }
             .group { margin-top: 72px; }
@@ -276,16 +214,12 @@
             .opening { flex-direction: column; align-items: flex-start; }
             .floating { flex: none; width: 190px; margin: 24px 0 0 12px; }
             .journey { grid-template-columns: minmax(0, 1fr); }
+            .journey h3 { font-size: 27px; }
             .journey li { padding: 2px 0 40px 64px; }
             .journey li:last-child { padding-bottom: 0; }
             .journey li::before { top: 18px; bottom: -18px; left: 14px; right: auto; width: 12px; height: auto; }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            * { animation: none !important; transition: none !important; }
-            .motion .journey li::before { transform: none; }
-        }
     </style>
 </head>
 <body>
@@ -306,16 +240,16 @@
             <h1 aria-label="I build software that listens.">
                 <span aria-hidden="true"><span class="word" style="--n: 0">I</span> <span class="word" style="--n: 1">build</span> <span class="word" style="--n: 2">software</span> <span class="word" style="--n: 3">that</span> <span class="word voice" style="--n: 4" id="voice"><span style="--i: 0">l</span><span style="--i: 1">i</span><span style="--i: 2">s</span><span style="--i: 3">t</span><span style="--i: 4">e</span><span style="--i: 5">n</span><span style="--i: 6">s</span><span style="--i: 7">.</span></span></span>
             </h1>
-            <div class="floating" id="floating" hidden>
+            <div class="floating">
                 <div class="drift" aria-hidden="true">
-                    <svg class="shape" viewBox="0 0 320 320"><path id="shapeBack"/><path id="shapeFront"/></svg>
+                    <svg class="shape" viewBox="0 0 320 320"><path id="shapeBack" d="M70 50H250Q290 50 290 90V190Q290 230 250 230H150L90 285V230H70Q30 230 30 190V90Q30 50 70 50Z"/><path id="shapeFront" d="M70 139L70 126L78 126L78 139L104 139L104 100L112 100L112 139L138 139L138 118L146 118L146 139L172 139L172 88L180 88L180 139L206 139L206 110L214 110L214 139L240 139L240 128L248 128L248 139L248 141L248 152L240 152L240 141L214 141L214 170L206 170L206 141L180 141L180 192L172 192L172 141L146 141L146 162L138 162L138 141L112 141L112 180L104 180L104 141L78 141L78 154L70 154L70 141Z"/></svg>
                     <span class="token">" "</span>
                     <span class="token">{ }</span>
                     <span class="token">( )</span>
                 </div>
             </div>
             </div>
-            <p class="lead">I'm a B.Tech CSE (AI/ML) student at VIT Chennai. I make AI and full-stack products you can talk to, question and trust.</p>
+            <p class="lead">I'm a B.Tech CSE (AI/ML) student at VIT Chennai. I make AI and full-stack products you can talk to, question and trust. I'm currently interning at Stellantis.</p>
             <div class="demo" id="demo">
                 <div>
                     <p>Pick something to say</p>
@@ -527,7 +461,7 @@
                     <li>
                         <p class="when">2023</p>
                         <h3>VIT Chennai</h3>
-                        <p>Started B.Tech CSE (AI/ML). My CGPA is 8.57.</p>
+                        <p>Started B.Tech CSE (AI/ML). My CGPA is 8.51.</p>
                     </li>
                     <li>
                         <p class="when">Along the way</p>
@@ -540,9 +474,14 @@
                         <p>Interned on RAD tools and ERP systems, building applications with Infor LN.</p>
                     </li>
                     <li>
+                        <p class="when">Now</p>
+                        <h3>Stellantis</h3>
+                        <p>Interning at the carmaker behind Jeep, Peugeot and Fiat.</p>
+                    </li>
+                    <li>
                         <p class="when">Next stop</p>
                         <h3>Your team?</h3>
-                        <p>I'm looking for a software engineering internship.</p>
+                        <p>I'm looking for my next software engineering internship.</p>
                     </li>
                 </ol>
             </div>
@@ -598,45 +537,18 @@
 
         heights.forEach(() => wave.append(document.createElement('span')));
 
-        const calm = matchMedia('(prefers-reduced-motion: reduce)');
-        document.documentElement.classList.add('motion');
-
         function drawWave(choice) {
             [...wave.children].forEach((bar, i) => {
                 bar.style.height = heights[(i * (choice * 2 + 1) + choice * 7) % heights.length] + 'px';
             });
         }
 
-        // Speak for a moment (the bars move), then type the answer. A new phrase replaces the one in progress.
-        const speakFor = 900;
-        const perLetter = 16;
-        let frame;
-
         function play(choice) {
-            const answer = answers[choice];
-            cancelAnimationFrame(frame);
             drawWave(choice);
-            if (calm.matches) {
-                code.textContent = answer;
-                [...wave.children].forEach((bar) => { bar.style.transform = ''; });
-                return;
-            }
-            code.textContent = '';
-            const start = performance.now();
-            function step(now) {
-                const time = Math.max(0, now - start);
-                const loud = Math.max(0, 1 - time / speakFor);
-                [...wave.children].forEach((bar, i) => {
-                    bar.style.transform = `scaleY(${1 - loud * 0.8 * Math.abs(Math.sin(time / 85 + i * 0.8))})`;
-                });
-                const letters = Math.floor((time - speakFor) / perLetter);
-                code.textContent = letters > 0 ? answer.slice(0, letters) : '';
-                if (letters < answer.length) frame = requestAnimationFrame(step);
-            }
-            frame = requestAnimationFrame(step);
+            code.textContent = answers[choice];
         }
 
-        // The gold highlight slides from one phrase to the next
+        // The gold highlight sits behind the chosen phrase
         const pill = document.createElement('div');
         pill.className = 'pill';
         phrases[0].before(pill);
@@ -652,102 +564,9 @@
         const pillWatcher = new ResizeObserver(movePill);
         phrases.forEach((phrase) => pillWatcher.observe(phrase));
         movePill();
-        requestAnimationFrame(() => requestAnimationFrame(() => pill.classList.add('ready')));
 
-        // Morphing shape. Every outline becomes the same number of points, so any one can flow into any other.
-        const shapes = [
-            { front: 'white', paths: ['M70 50H250Q290 50 290 90V190Q290 230 250 230H150L90 285V230H70Q30 230 30 190V90Q30 50 70 50Z', 'M70 139L70 126L78 126L78 139L104 139L104 100L112 100L112 139L138 139L138 118L146 118L146 139L172 139L172 88L180 88L180 139L206 139L206 110L214 110L214 139L240 139L240 128L248 128L248 139L248 141L248 152L240 152L240 141L214 141L214 170L206 170L206 141L180 141L180 192L172 192L172 141L146 141L146 162L138 162L138 141L112 141L112 180L104 180L104 141L78 141L78 154L70 154L70 141Z'] },
-            { front: 'violet', paths: ['M121 60L16 160L121 260L146 232L70 160L146 88Z', 'M199 60L304 160L199 260L174 232L250 160L174 88Z'] },
-            { front: 'gold', paths: ['M20 160Q160 10 300 160Q160 310 20 160Z', 'M112 160A48 48 0 1 1 208 160A48 48 0 1 1 112 160Z'] },
-            { front: 'white', paths: ['M96 60H224Q260 60 260 96V224Q260 260 224 260H96Q60 260 60 224V96Q60 60 96 60Z', 'M102 164L121 145L146 170L199 116L218 135L146 208Z'] },
-        ];
-        const pointCount = 180;
-        const morphFor = 1000;
-        const holdFor = 2200;
-        const layers = [document.getElementById('shapeBack'), document.getElementById('shapeFront')];
-
-        function outline(path) {
-            const ruler = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-            ruler.setAttribute('d', path);
-            const length = ruler.getTotalLength();
-            const points = Array.from({ length: pointCount }, (_, i) => {
-                const { x, y } = ruler.getPointAtLength(length * i / pointCount);
-                return [x, y];
-            });
-            // Make every outline run the same way round
-            const area = points.reduce((sum, [x, y], i) => {
-                const [nextX, nextY] = points[(i + 1) % pointCount];
-                return sum + x * nextY - nextX * y;
-            }, 0);
-            return area < 0 ? points.reverse() : points;
-        }
-
-        // Start the new outline at the point that gives the shortest journey, so shapes don't twist
-        function lineUp(from, to) {
-            let best = 0;
-            let shortest = Infinity;
-            for (let shift = 0; shift < pointCount; shift += 2) {
-                let distance = 0;
-                for (let i = 0; i < pointCount; i += 3) {
-                    const [x, y] = to[(i + shift) % pointCount];
-                    distance += (x - from[i][0]) ** 2 + (y - from[i][1]) ** 2;
-                }
-                if (distance < shortest) { shortest = distance; best = shift; }
-            }
-            return [...to.slice(best), ...to.slice(0, best)];
-        }
-
-        const outlines = shapes.map((shape) => shape.paths.map(outline));
-        const floating = document.getElementById('floating');
-        let current = outlines[0];
-        let shapeNow = 0;
-        let morphFrame;
-        let nextMorph;
-        let shapeVisible = false;
-
-        function drawShape(points) {
-            current = points;
-            layers.forEach((layer, i) => layer.setAttribute('d', 'M' + points[i].map(([x, y]) => x.toFixed(1) + ' ' + y.toFixed(1)).join('L') + 'Z'));
-        }
-
-        function morphTo(index) {
-            cancelAnimationFrame(morphFrame);
-            clearTimeout(nextMorph);
-            shapeNow = index % shapes.length;
-            floating.style.setProperty('--front', `var(--${shapes[shapeNow].front})`);
-            const from = current;
-            const to = outlines[shapeNow].map((points, i) => lineUp(from[i], points));
-            const start = performance.now();
-            function step(now) {
-                const time = Math.min(1, Math.max(0, (now - start) / morphFor));
-                const eased = time < 0.5 ? 4 * time ** 3 : 1 - (2 - 2 * time) ** 3 / 2;
-                drawShape(from.map((points, layer) => points.map(([x, y], i) => [x + (to[layer][i][0] - x) * eased, y + (to[layer][i][1] - y) * eased])));
-                if (time < 1) morphFrame = requestAnimationFrame(step);
-                else queueMorph();
-            }
-            morphFrame = requestAnimationFrame(step);
-        }
-
-        function queueMorph() {
-            clearTimeout(nextMorph);
-            if (shapeVisible && !calm.matches) nextMorph = setTimeout(() => morphTo(shapeNow + 1), holdFor);
-        }
-
-        drawShape(current);
-        floating.hidden = false;
-        new IntersectionObserver(([entry]) => { shapeVisible = entry.isIntersecting; queueMorph(); }).observe(floating);
-        calm.addEventListener('change', queueMorph);
-        floating.querySelector('.shape').addEventListener('click', () => { if (!calm.matches) morphTo(shapeNow + 1); });
-
-        // The shape leans gently towards the pointer
-        document.querySelector('.hero').addEventListener('pointermove', (event) => {
-            if (calm.matches || event.pointerType === 'touch') return;
-            floating.style.setProperty('--x', ((event.clientX / innerWidth - 0.5) * 24).toFixed(1) + 'px');
-            floating.style.setProperty('--y', ((event.clientY / innerHeight - 0.5) * 24).toFixed(1) + 'px');
-        });
-
-        // Liquid edges between sections: they slosh while you scroll, then settle
-        const edges = [['main', 'white'], ['#about', 'lilac'], ['#journey', 'violet'], ['#contact', 'ink']].map(([section, color]) => {
+        // Wavy edges between sections
+        [['main', 'white'], ['#about', 'lilac'], ['#journey', 'violet'], ['#contact', 'ink']].forEach(([section, color], n) => {
             const edge = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
             edge.setAttribute('class', 'edge');
             edge.setAttribute('viewBox', '0 0 100 56');
@@ -755,98 +574,23 @@
             edge.setAttribute('aria-hidden', 'true');
             const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             path.style.fill = `var(--${color})`;
+            let line = 'M0 56';
+            for (let x = 0; x <= 100; x += 2) {
+                line += `L${x} ${(28 + 4.55 * Math.sin(x * 0.09 + n * 1.7) + 2.45 * Math.sin(x * 0.19 + n)).toFixed(1)}`;
+            }
+            path.setAttribute('d', line + 'L100 56Z');
             edge.append(path);
             document.querySelector(section).prepend(edge);
-            return path;
         });
-        let slosh = 0;
-        let phase = 0;
-        let lastScroll = scrollY;
-        let sloshing = false;
-
-        function drawEdges() {
-            const height = 7 + slosh;
-            edges.forEach((edge, n) => {
-                let line = 'M0 56';
-                for (let x = 0; x <= 100; x += 2) {
-                    const y = 28 + height * (0.65 * Math.sin(x * 0.09 + phase + n * 1.7) + 0.35 * Math.sin(x * 0.19 - phase * 1.4 + n));
-                    line += `L${x} ${y.toFixed(1)}`;
-                }
-                edge.setAttribute('d', line + 'L100 56Z');
-            });
-        }
-
-        function sloshStep() {
-            const moved = scrollY - lastScroll;
-            lastScroll = scrollY;
-            slosh = Math.min(20, slosh * 0.94 + Math.abs(moved) * 0.05);
-            phase += moved * 0.003 + slosh * 0.004;
-            drawEdges();
-            sloshing = slosh > 0.05;
-            if (sloshing) requestAnimationFrame(sloshStep);
-        }
-
-        addEventListener('scroll', () => {
-            if (sloshing || calm.matches) return;
-            sloshing = true;
-            requestAnimationFrame(sloshStep);
-        }, { passive: true });
-        drawEdges();
-
         phrases.forEach((phrase, choice) => {
             phrase.addEventListener('click', () => {
                 phrases.forEach((other) => other.setAttribute('aria-pressed', String(other === phrase)));
                 document.getElementById('codeStatus').textContent = answers[choice];
                 movePill();
-                if (!calm.matches) morphTo(choice + 1);
                 play(choice);
             });
         });
         drawWave(0);
-
-        // Run something once, the first time an element scrolls into view
-        function whenSeen(element, amount, run) {
-            new IntersectionObserver((entries, observer) => {
-                if (!entries.some((entry) => entry.isIntersecting)) return;
-                observer.disconnect();
-                run();
-            }, { threshold: amount }).observe(element);
-        }
-
-        let touched = false;
-        phrases.forEach((phrase) => phrase.addEventListener('click', () => { touched = true; }));
-        whenSeen(document.querySelector('.demo'), 0.2, () => { if (!touched && !calm.matches) setTimeout(() => { if (!touched) play(0); }, 900); });
-        document.querySelectorAll('.glyph').forEach((glyph) => whenSeen(glyph, 0.6, () => glyph.classList.add('seen')));
-
-        // "listens." ripples again when the pointer passes over it
-        const voice = document.getElementById('voice');
-        voice.addEventListener('pointerenter', () => voice.classList.add('again'));
-        voice.lastElementChild.addEventListener('animationend', () => voice.classList.replace('again', 'rest'));
-
-        // The journey line draws itself as you scroll to each station
-        const stations = [...document.querySelectorAll('.journey li')];
-        const narrow = matchMedia('(max-width: 760px)');
-        let waiting = false;
-
-        function drawJourney() {
-            waiting = false;
-            const across = (innerHeight * 0.9 - stations[0].getBoundingClientRect().top) / (innerHeight * 0.45) * (stations.length - 1);
-            stations.forEach((station, i) => {
-                const box = station.getBoundingClientRect();
-                const drawn = narrow.matches ? (innerHeight * 0.7 - box.top) / box.height : across - i;
-                station.style.setProperty('--drawn', Math.min(1, Math.max(0, drawn)).toFixed(3));
-                station.classList.toggle('reached', drawn >= 0);
-            });
-        }
-
-        function queueJourney() {
-            if (!waiting) requestAnimationFrame(drawJourney);
-            waiting = true;
-        }
-
-        addEventListener('scroll', queueJourney, { passive: true });
-        addEventListener('resize', queueJourney);
-        drawJourney();
 
         // DebateMate: pick a side, and the AI argues the other one
         const debate = {
@@ -930,21 +674,14 @@
             if (line.textContent !== why) line.textContent = why;
         }
 
-        function glide(sign, target) {
-            const from = Number(sign.input.value);
-            if (calm.matches) { sign.input.value = target; showRisk(); return; }
-            const start = performance.now();
-            requestAnimationFrame(function step(now) {
-                const time = Math.min(1, Math.max(0, (now - start) / 600));
-                sign.input.value = from + (target - from) * (1 - (1 - time) ** 3);
-                showRisk();
-                if (time < 1) requestAnimationFrame(step);
-            });
+        function setSign(sign, target) {
+            sign.input.value = target;
+            showRisk();
         }
 
         signs.forEach((sign) => sign.input.addEventListener('input', showRisk));
-        lower.addEventListener('click', () => { const { sign } = biggestRisk(); glide(sign, sign.safe); });
-        document.getElementById('resetPatient').addEventListener('click', () => signs.forEach((sign) => glide(sign, Number(sign.input.defaultValue))));
+        lower.addEventListener('click', () => { const { sign } = biggestRisk(); setSign(sign, sign.safe); });
+        document.getElementById('resetPatient').addEventListener('click', () => signs.forEach((sign) => setSign(sign, Number(sign.input.defaultValue))));
         showRisk();
 
         // VaastuGen: the scoring rules come from app/core/vastu_rules.py in the project
@@ -969,8 +706,6 @@
 
         function setLayout(next) {
             const focused = document.activeElement;
-            const before = new Map([...rooms].map(([name, room]) => [name, room.getBoundingClientRect()]));
-            const firstTime = !layout.length;
             layout = next;
             picked = null;
             let score = 100;
@@ -988,12 +723,6 @@
             if (plan.contains(focused) || rooms.has(focused.firstChild?.textContent)) focused.focus({ preventScroll: true });
             document.getElementById('score').textContent = score;
             document.getElementById('planWhy').textContent = problems[0] || 'Every room is in a good place.';
-            if (firstTime || calm.matches) return;
-            rooms.forEach((room, name) => {
-                const was = before.get(name);
-                const is = room.getBoundingClientRect();
-                room.animate([{ transform: `translate(${was.left - is.left}px, ${was.top - is.top}px)` }, { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(0.3, 1.2, 0.4, 1)' });
-            });
         }
 
         function pickRoom(name) {
