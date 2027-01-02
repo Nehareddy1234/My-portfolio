@@ -87,36 +87,29 @@
         .result a { color: var(--gold); }
 
         /* Projects */
-        #work { padding-block: 88px 112px; }
         #work ul, .steps { margin: 0; padding: 0; list-style: none; }
-        .index { display: flex; flex-wrap: wrap; gap: 0 28px; }
-        #work .index { margin-top: 28px; }
-        .index a { display: inline-flex; align-items: center; min-height: 44px; font-size: 19px; font-weight: 600; }
-        .group { display: grid; gap: 72px; margin-top: 88px; padding-top: 28px; border-top: 6px solid var(--ink); }
-        .say { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-bottom: -32px; }
-        .say h3 { font-size: clamp(36px, 5vw, 60px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
-        .glyph { width: 150px; height: 90px; overflow: visible; fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
-        .glyph rect, .glyph circle, .glyph g { transform-box: fill-box; transform-origin: center; }
-        .glyph .bar, .glyph .up, .glyph circle { fill: var(--violet); }
-        .glyph .down, .glyph .pupil { fill: var(--gold); }
-        .glyph .up { transform-origin: left; }
-        .glyph .down { transform-origin: right; }
-        .glyph .axis, .glyph .eye, .glyph .line { stroke: var(--ink); }
-        .glyph .axis { stroke-width: 4; }
-        .glyph .tick { stroke: var(--violet); }
+        .opening-list { padding-block: 88px 96px; }
+        #work .index { margin-top: 44px; border-top: 2px solid var(--ink); }
+        .index a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: baseline; gap: 2px 32px; padding: 16px 0; border-bottom: 2px solid var(--ink); text-decoration: none; }
+        .index strong { font-size: 24px; line-height: 1.2; }
+        .index span { font-size: 19px; line-height: 1.4; }
+        .index a:hover strong { text-decoration: underline; }
 
-        /* One project: a working panel with its description beside it */
-        .show { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 56px; align-items: center; scroll-margin-top: 32px; }
-        .show.slim { grid-template-columns: minmax(0, 1fr); }
-        .show.slim .about-it { max-width: 640px; }
-        .about-it { display: flex; flex-direction: column; gap: 12px; }
-        .about-it h4 { margin: 0; font-size: clamp(30px, 3.6vw, 42px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
-        .about-it .what { font-size: 22px; font-weight: 600; line-height: 1.35; }
-        .about-it .tech { color: var(--muted); }
+        /* One project: its name first, then a working panel with the details beside it. Backgrounds alternate. */
+        .project { padding-block: 88px 104px; }
+        .project:nth-of-type(odd) { background: var(--lilac); }
+        .project h3 { font-size: clamp(42px, 6.4vw, 80px); font-weight: 800; line-height: 0.98; letter-spacing: -0.04em; text-wrap: balance; }
+        .project .what { margin-top: 16px; max-width: 34ch; font-size: clamp(21px, 2.3vw, 27px); font-weight: 600; line-height: 1.3; }
+        .show { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 56px; align-items: start; margin-top: 40px; }
+        .about-it { padding-top: 20px; border-top: 6px solid var(--ink); font-size: 19px; }
+        .about-it h4 { margin: 0 0 4px; font-size: 19px; font-weight: 800; line-height: 1.4; }
+        .about-it p + h4 { margin-top: 24px; }
+        .about-it .buttons { margin-top: 28px; }
+        .said { align-self: flex-start; padding: 12px 20px; border-radius: 24px; background: var(--gold); color: var(--ink); font-size: 19px; font-weight: 600; line-height: 1.3; }
+        .sample { font-family: 'Spline Sans Mono', monospace; font-size: 17px; line-height: 1.7; white-space: pre-wrap; }
         .buttons, .choices { display: flex; flex-wrap: wrap; gap: 10px; }
-        .buttons { margin-top: 8px; }
         .buttons a, .choices button { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 20px; border: 2px solid currentColor; border-radius: 24px; background: transparent; color: inherit; font: inherit; font-weight: 600; line-height: 1.25; text-align: left; text-decoration: none; cursor: pointer; }
-        .buttons a:hover { background: var(--lilac); }
+        .buttons a:hover { border-color: var(--ink); background: var(--ink); color: var(--white); }
         .buttons .main { border-color: var(--violet); background: var(--violet); color: var(--white); }
         .buttons .main:hover { border-color: var(--ink); background: var(--ink); }
 
@@ -208,8 +201,10 @@
 
         @media (max-width: 760px) {
             .show { grid-template-columns: minmax(0, 1fr); }
+            .show { margin-top: 28px; }
             .show .about-it { order: -1; }
-            .group { margin-top: 72px; }
+            .index a { grid-template-columns: minmax(0, 1fr); }
+            .project { padding-block: 64px 72px; }
             .steps { font-size: 14px; }
             .opening { flex-direction: column; align-items: flex-start; }
             .floating { flex: none; width: 190px; margin: 24px 0 0 12px; }
@@ -235,7 +230,7 @@
                 <a href="#contact">Contact</a>
             </nav>
         </header>
-        <div class="wrap intro">
+        <div class="wrap intro" role="region" aria-label="Introduction">
             <div class="opening">
             <h1 aria-label="I build software that listens.">
                 <span aria-hidden="true"><span class="word" style="--n: 0">I</span> <span class="word" style="--n: 1">build</span> <span class="word" style="--n: 2">software</span> <span class="word" style="--n: 3">that</span> <span class="word voice" style="--n: 4" id="voice"><span style="--i: 0">l</span><span style="--i: 1">i</span><span style="--i: 2">s</span><span style="--i: 3">t</span><span style="--i: 4">e</span><span style="--i: 5">n</span><span style="--i: 6">s</span><span style="--i: 7">.</span></span></span>
@@ -273,173 +268,198 @@
     </div>
 
     <main>
-        <section class="wrap" id="work" aria-labelledby="workTitle">
-            <h2 id="workTitle">Six projects you can try right here</h2>
-            <ul class="index">
-                <li><a href="#debatemate">DebateMate</a></li>
-                <li><a href="#voxcoder">VoxCoder</a></li>
-                <li><a href="#sepsis">Early Sepsis Prediction</a></li>
-                <li><a href="#vaastugen">VaastuGen</a></li>
-                <li><a href="#photovault">PhotoVault</a></li>
-                <li><a href="#restaurant">Restaurant Management System</a></li>
-            </ul>
+        <section id="work" aria-labelledby="workTitle">
+            <div class="wrap opening-list">
+                <h2 id="workTitle">Six projects you can try right here</h2>
+                <ul class="index">
+                    <li><a href="#debatemate"><strong>DebateMate</strong> <span>Argue out loud with an AI coach that always takes the other side.</span></a></li>
+                    <li><a href="#voxcoder"><strong>VoxCoder</strong> <span>Write, run and debug code by speaking.</span></a></li>
+                    <li><a href="#sepsis"><strong>Early Sepsis Prediction</strong> <span>Predicts sepsis risk for ICU patients and shows why.</span></a></li>
+                    <li><a href="#vaastugen"><strong>VaastuGen</strong> <span>Scores a floor plan and suggests a better layout.</span></a></li>
+                    <li><a href="#photovault"><strong>PhotoVault</strong> <span>Find your photos by describing them.</span></a></li>
+                    <li><a href="#restaurant"><strong>Restaurant Management System</strong> <span>Takes an order from the table to the kitchen to the bill.</span></a></li>
+                </ul>
+            </div>
 
-            <section class="group">
-                <div class="say">
-                    <h3>It listens</h3>
-                    <svg class="glyph listens" viewBox="0 0 200 120" aria-hidden="true"><rect class="bar" style="--i: 0" x="6" y="46" width="14" height="28" rx="7"/><rect class="bar" style="--i: 1" x="31" y="28" width="14" height="64" rx="7"/><rect class="bar" style="--i: 2" x="56" y="8" width="14" height="104" rx="7"/><rect class="bar" style="--i: 3" x="81" y="36" width="14" height="48" rx="7"/><rect class="bar" style="--i: 4" x="106" y="16" width="14" height="88" rx="7"/><rect class="bar" style="--i: 5" x="131" y="2" width="14" height="116" rx="7"/><rect class="bar" style="--i: 6" x="156" y="32" width="14" height="56" rx="7"/><rect class="bar" style="--i: 7" x="181" y="48" width="14" height="24" rx="7"/></svg>
-                </div>
-                <article class="show" id="debatemate">
-                    <div class="panel violet" id="debate" role="group" aria-label="Try DebateMate">
-                        <p class="motion-line">Exams should be open book.</p>
-                        <div class="choices" role="group" aria-label="Your side">
-                            <button type="button" data-side="for" aria-pressed="true">I agree</button>
-                            <button type="button" data-side="against" aria-pressed="false">I disagree</button>
+            <article class="project" id="debatemate" aria-labelledby="debatemateName">
+                <div class="wrap">
+                    <h3 id="debatemateName">DebateMate</h3>
+                    <p class="what">Argue out loud with an AI coach that always takes the other side.</p>
+                    <div class="show">
+                        <div class="panel violet" id="debate" role="group" aria-label="Try DebateMate">
+                            <p class="motion-line">Exams should be open book.</p>
+                            <div class="choices" role="group" aria-label="Your side">
+                                <button type="button" data-side="for" aria-pressed="true">I agree</button>
+                                <button type="button" data-side="against" aria-pressed="false">I disagree</button>
+                            </div>
+                            <div class="talk" id="talk" aria-live="polite"></div>
+                            <div class="choices stack" id="arguments"></div>
+                            <p class="note">Scripted for this page. The real one listens to your voice and talks back.</p>
                         </div>
-                        <div class="talk" id="talk" aria-live="polite"></div>
-                        <div class="choices stack" id="arguments"></div>
-                        <p class="note">Scripted for this page. The real one listens to your voice and talks back.</p>
+                        <div class="about-it">
+                            <h4>What it does</h4>
+                            <p>It transcribes you live, speaks its replies, and turns into a coach when you say you're stuck.</p>
+                            <h4>Built with</h4>
+                            <p>React, FastAPI, LangGraph, WebSockets, Three.js</p>
+                            <div class="buttons"><a href="https://github.com/Nehareddy1234/DebateMate" target="_blank" rel="noopener noreferrer" aria-label="DebateMate code on GitHub">Code on GitHub</a></div>
+                        </div>
                     </div>
-                    <div class="about-it">
-                        <h4>DebateMate</h4>
-                        <p class="what">Argue out loud with an AI coach that always takes the other side.</p>
-                        <p>It transcribes you live, speaks its replies, and turns into a coach when you say you're stuck.</p>
-                        <p class="tech">React, FastAPI, LangGraph, WebSockets, Three.js</p>
-                        <div class="buttons"><a href="https://github.com/Nehareddy1234/DebateMate" target="_blank" rel="noopener noreferrer" aria-label="DebateMate code on GitHub">Code on GitHub</a></div>
-                    </div>
-                </article>
-                <article class="show slim" id="voxcoder">
-                    <div class="about-it">
-                        <h4>VoxCoder</h4>
-                        <p class="what">Write, run and debug code by speaking.</p>
-                        <p>A voice-to-code IDE with Whisper speech recognition, LLM code generation, Python, JavaScript and C++ execution, and practice problems.</p>
-                        <p class="tech">Next.js, Flask, Whisper, CodeMirror</p>
-                        <div class="buttons"><a class="main" href="#demo">Try it at the top</a><a href="https://github.com/Nehareddy1234/VoxCoder" target="_blank" rel="noopener noreferrer" aria-label="VoxCoder code on GitHub">Code on GitHub</a></div>
-                    </div>
-                </article>
-            </section>
+                </div>
+            </article>
 
-            <section class="group">
-                <div class="say">
-                    <h3>It explains itself</h3>
-                    <svg class="glyph explains" viewBox="0 0 200 120" aria-hidden="true"><path class="axis" d="M88 6v108"/><rect class="up" style="--i: 0" x="94" y="12" width="96" height="16" rx="8"/><rect class="down" style="--i: 1" x="22" y="38" width="60" height="16" rx="8"/><rect class="up" style="--i: 2" x="94" y="64" width="58" height="16" rx="8"/><rect class="up" style="--i: 3" x="94" y="90" width="30" height="16" rx="8"/></svg>
-                </div>
-                <article class="show" id="sepsis">
-                    <div class="panel ink" role="group" aria-label="Try Early Sepsis Prediction">
-                        <p class="risk"><strong id="risk"></strong> <span id="riskWord"></span></p>
-                        <div class="dials">
-                            <div class="dial">
-                                <label for="temp">Temperature</label><output id="tempNow" for="temp"></output>
-                                <input id="temp" type="range" min="36" max="41" step="0.1" value="38.9">
-                                <div class="push" aria-hidden="true"><span id="tempPush"></span></div>
-                            </div>
-                            <div class="dial">
-                                <label for="lactate">Lactate</label><output id="lactateNow" for="lactate"></output>
-                                <input id="lactate" type="range" min="0.5" max="8" step="0.1" value="3.6">
-                                <div class="push" aria-hidden="true"><span id="lactatePush"></span></div>
-                            </div>
-                            <div class="dial">
-                                <label for="pressure">Mean arterial pressure</label><output id="pressureNow" for="pressure"></output>
-                                <input id="pressure" type="range" min="45" max="105" step="1" value="62">
-                                <div class="push" aria-hidden="true"><span id="pressurePush"></span></div>
-                            </div>
-                            <div class="dial">
-                                <label for="heart">Heart rate</label><output id="heartNow" for="heart"></output>
-                                <input id="heart" type="range" min="55" max="150" step="1" value="112">
-                                <div class="push" aria-hidden="true"><span id="heartPush"></span></div>
-                            </div>
+            <article class="project" id="voxcoder" aria-labelledby="voxcoderName">
+                <div class="wrap">
+                    <h3 id="voxcoderName">VoxCoder</h3>
+                    <p class="what">Write, run and debug code by speaking.</p>
+                    <div class="show">
+                    <div class="panel plum">
+                        <p class="said">"Add up a list of numbers"</p>
+                        <pre class="sample">def add_up(numbers):
+    total = 0
+    for n in numbers:
+        total += n
+    return total</pre>
+                        <p class="note">Say the first part, get the second. You can try three phrases at the top of this page.</p>
+                    </div>
+                        <div class="about-it">
+                            <h4>What it does</h4>
+                            <p>A voice-to-code IDE with Whisper speech recognition, LLM code generation, Python, JavaScript and C++ execution, and practice problems.</p>
+                            <h4>Built with</h4>
+                            <p>Next.js, Flask, Whisper, CodeMirror</p>
+                            <div class="buttons"><a class="main" href="#demo">Try it at the top</a><a href="https://github.com/Nehareddy1234/VoxCoder" target="_blank" rel="noopener noreferrer" aria-label="VoxCoder code on GitHub">Code on GitHub</a></div>
                         </div>
-                        <p class="why" id="why" role="status"></p>
-                        <div class="choices"><button type="button" id="lower">Lower the biggest risk</button><button type="button" id="resetPatient">Reset patient</button></div>
-                        <p class="note">Simplified, with made-up weights. This isn't the trained model or medical advice.</p>
                     </div>
-                    <div class="about-it">
-                        <h4>Early Sepsis Prediction</h4>
-                        <p class="what">Predicts sepsis risk for ICU patients and shows why.</p>
-                        <p>A decision-support dashboard with SHAP explanations, changes that would reduce the risk, a forecast for the next few hours, alerts and PDF reports.</p>
-                        <p class="tech">Python, XGBoost, SHAP, Streamlit</p>
-                        <div class="buttons"><a href="https://github.com/Nehareddy1234/Sepsis" target="_blank" rel="noopener noreferrer" aria-label="Early Sepsis Prediction code on GitHub">Code on GitHub</a></div>
-                    </div>
-                </article>
-            </section>
+                </div>
+            </article>
 
-            <section class="group">
-                <div class="say">
-                    <h3>It sees</h3>
-                    <svg class="glyph sees" viewBox="0 0 200 120" aria-hidden="true"><g class="lids"><path class="eye" d="M8 60Q100-34 192 60Q100 154 8 60Z"/><g class="iris"><circle cx="100" cy="60" r="32"/><circle class="pupil" cx="100" cy="60" r="13"/></g></g></svg>
-                </div>
-                <article class="show" id="vaastugen">
-                    <div class="panel lilac" role="group" aria-label="Try VaastuGen">
-                        <p class="risk"><strong id="score"></strong> <span>out of 100</span></p>
-                        <div class="plan" id="plan"></div>
-                        <p class="why" id="planWhy" role="status"></p>
-                        <div class="choices"><button type="button" id="fixPlan">Fix the layout</button><button type="button" id="resetPlan">Start again</button></div>
-                        <p class="note">Pick two rooms to swap them. Scored with VaastuGen's own rules for these rooms.</p>
-                    </div>
-                    <div class="about-it">
-                        <h4>VaastuGen</h4>
-                        <p class="what">Scores a floor plan and suggests a better layout.</p>
-                        <p>Combines computer vision, spatial reasoning and rule-based AI to inspect plans, find patterns and optimize them.</p>
-                        <p class="tech">Python, computer vision, optimization</p>
-                        <div class="buttons"><a href="https://github.com/Nehareddy1234/VaastuGen" target="_blank" rel="noopener noreferrer" aria-label="VaastuGen code on GitHub">Code on GitHub</a></div>
-                    </div>
-                </article>
-                <article class="show" id="photovault">
-                    <div class="panel plum" role="group" aria-label="Try PhotoVault">
-                        <label for="photoSearch">Describe a photo</label>
-                        <input id="photoSearch" type="search" placeholder="something sweet" autocomplete="off">
-                        <div class="choices" id="photoIdeas">
-                            <button type="button">after dark</button>
-                            <button type="button">somewhere cold</button>
-                            <button type="button">food and drink</button>
+            <article class="project" id="sepsis" aria-labelledby="sepsisName">
+                <div class="wrap">
+                    <h3 id="sepsisName">Early Sepsis Prediction</h3>
+                    <p class="what">Predicts sepsis risk for ICU patients and shows why.</p>
+                    <div class="show">
+                        <div class="panel ink" role="group" aria-label="Try Early Sepsis Prediction">
+                            <p class="risk"><strong id="risk"></strong> <span id="riskWord"></span></p>
+                            <div class="dials">
+                                <div class="dial">
+                                    <label for="temp">Temperature</label><output id="tempNow" for="temp"></output>
+                                    <input id="temp" type="range" min="36" max="41" step="0.1" value="38.9">
+                                    <div class="push" aria-hidden="true"><span id="tempPush"></span></div>
+                                </div>
+                                <div class="dial">
+                                    <label for="lactate">Lactate</label><output id="lactateNow" for="lactate"></output>
+                                    <input id="lactate" type="range" min="0.5" max="8" step="0.1" value="3.6">
+                                    <div class="push" aria-hidden="true"><span id="lactatePush"></span></div>
+                                </div>
+                                <div class="dial">
+                                    <label for="pressure">Mean arterial pressure</label><output id="pressureNow" for="pressure"></output>
+                                    <input id="pressure" type="range" min="45" max="105" step="1" value="62">
+                                    <div class="push" aria-hidden="true"><span id="pressurePush"></span></div>
+                                </div>
+                                <div class="dial">
+                                    <label for="heart">Heart rate</label><output id="heartNow" for="heart"></output>
+                                    <input id="heart" type="range" min="55" max="150" step="1" value="112">
+                                    <div class="push" aria-hidden="true"><span id="heartPush"></span></div>
+                                </div>
+                            </div>
+                            <p class="why" id="why" role="status"></p>
+                            <div class="choices"><button type="button" id="lower">Lower the biggest risk</button><button type="button" id="resetPatient">Reset patient</button></div>
+                            <p class="note">Simplified, with made-up weights. This isn't the trained model or medical advice.</p>
                         </div>
-                        <ul class="photos" id="photos">
+                        <div class="about-it">
+                            <h4>What it does</h4>
+                            <p>A decision-support dashboard with SHAP explanations, changes that would reduce the risk, a forecast for the next few hours, alerts and PDF reports.</p>
+                            <h4>Built with</h4>
+                            <p>Python, XGBoost, SHAP, Streamlit</p>
+                            <div class="buttons"><a href="https://github.com/Nehareddy1234/Sepsis" target="_blank" rel="noopener noreferrer" aria-label="Early Sepsis Prediction code on GitHub">Code on GitHub</a></div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project" id="vaastugen" aria-labelledby="vaastugenName">
+                <div class="wrap">
+                    <h3 id="vaastugenName">VaastuGen</h3>
+                    <p class="what">Scores a floor plan and suggests a better layout.</p>
+                    <div class="show">
+                        <div class="panel lilac" role="group" aria-label="Try VaastuGen">
+                            <p class="risk"><strong id="score"></strong> <span>out of 100</span></p>
+                            <div class="plan" id="plan"></div>
+                            <p class="why" id="planWhy" role="status"></p>
+                            <div class="choices"><button type="button" id="fixPlan">Fix the layout</button><button type="button" id="resetPlan">Start again</button></div>
+                            <p class="note">Pick two rooms to swap them. Scored with VaastuGen's own rules for these rooms.</p>
+                        </div>
+                        <div class="about-it">
+                            <h4>What it does</h4>
+                            <p>Combines computer vision, spatial reasoning and rule-based AI to inspect plans, find patterns and optimize them.</p>
+                            <h4>Built with</h4>
+                            <p>Python, computer vision, optimization</p>
+                            <div class="buttons"><a href="https://github.com/Nehareddy1234/VaastuGen" target="_blank" rel="noopener noreferrer" aria-label="VaastuGen code on GitHub">Code on GitHub</a></div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project" id="photovault" aria-labelledby="photovaultName">
+                <div class="wrap">
+                    <h3 id="photovaultName">PhotoVault</h3>
+                    <p class="what">Find your photos by describing them.</p>
+                    <div class="show">
+                        <div class="panel plum" role="group" aria-label="Try PhotoVault">
+                            <label for="photoSearch">Describe a photo</label>
+                            <input id="photoSearch" type="search" placeholder="something sweet" autocomplete="off">
+                            <div class="choices" id="photoIdeas">
+                                <button type="button">after dark</button>
+                                <button type="button">somewhere cold</button>
+                                <button type="button">food and drink</button>
+                            </div>
+                            <ul class="photos" id="photos">
 <li data-photo="beach"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sunset at the beach"><rect width="120" height="90" fill="#FF9F5A"/><circle cx="60" cy="50" r="17" fill="#FFE08A"/><path d="M0 52h120v38H0z" fill="#6B2FB3"/><path d="M42 62h36M48 72h24" stroke="#FFE08A" stroke-width="4" stroke-linecap="round"/></svg></li>
 <li data-photo="hills"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Snow on the mountains"><rect width="120" height="90" fill="#BFD9F5"/><path d="M-6 90L38 24l44 66z" fill="#441C54"/><path d="M38 24L24 45l9-3 6 7 7-6 7 3z" fill="#fff"/><path d="M48 90l36-48 42 48z" fill="#6B2FB3"/><path d="M84 42L72 58l8-2 5 5 6-5 7 2z" fill="#fff"/></svg></li>
 <li data-photo="cake"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Birthday cake"><rect width="120" height="90" fill="#F9C9DA"/><path d="M28 48h64v30H28z" fill="#fff"/><path d="M28 48h64v9q-8 9-16 0-8 9-16 0-8 9-16 0-8 9-16 0z" fill="#6B2FB3"/><path d="M44 47V30M60 47V30M76 47V30" stroke="#32123F" stroke-width="4"/><circle cx="44" cy="25" r="4" fill="#FF8A3C"/><circle cx="60" cy="25" r="4" fill="#FF8A3C"/><circle cx="76" cy="25" r="4" fill="#FF8A3C"/></svg></li>
 <li data-photo="dog"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" role="img" aria-label="My dog"><rect width="120" height="90" fill="#BFE3C6"/><path d="M34 28q-14 4-12 34 12 2 16-12zM86 28q14 4 12 34-12 2-16-12z" fill="#6E4326"/><circle cx="60" cy="48" r="28" fill="#C98B55"/><circle cx="50" cy="42" r="4" fill="#32123F"/><circle cx="70" cy="42" r="4" fill="#32123F"/><ellipse cx="60" cy="55" rx="7" ry="5" fill="#32123F"/><path d="M60 60v5" stroke="#32123F" stroke-width="3"/></svg></li>
 <li data-photo="city"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" role="img" aria-label="City lights at night"><rect width="120" height="90" fill="#1F1440"/><circle cx="96" cy="18" r="8" fill="#FFE08A"/><path d="M8 90V44h24v46zM38 90V26h26v64zM70 90V52h20v38zM94 90V38h20v52z" fill="#5B3A8C"/><path d="M15 54h10M15 66h10M45 38h12M45 52h12M45 66h12M76 62h8M76 74h8M100 50h8M100 64h8" stroke="#FFC23C" stroke-width="5"/></svg></li>
 <li data-photo="chai"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Evening chai"><rect width="120" height="90" fill="#FFC23C"/><path d="M36 42h44v20q0 16-16 16H52q-16 0-16-16z" fill="#fff"/><path d="M80 47h6q9 0 9 8t-9 8h-6" fill="none" stroke="#fff" stroke-width="6"/><path d="M41 47h34v5H41z" fill="#A5612E"/><path d="M50 34q-5-7 0-13M66 34q-5-7 0-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></li>
-                        </ul>
-                        <p class="why" id="photoWhy" role="status"></p>
-                        <p class="note">Matches words on this page. The real app uses Claude to understand your description.</p>
-                    </div>
-                    <div class="about-it">
-                        <h4>PhotoVault</h4>
-                        <p class="what">Find your photos by describing them.</p>
-                        <p>A cloud gallery with natural-language AI search, secure sign-in and private storage.</p>
-                        <p class="tech">React, AWS Amplify, Cognito, S3, Lambda</p>
-                        <div class="buttons"><a href="https://github.com/Nehareddy1234/PhotoVault" target="_blank" rel="noopener noreferrer" aria-label="PhotoVault code on GitHub">Code on GitHub</a></div>
-                    </div>
-                </article>
-            </section>
-
-            <section class="group">
-                <div class="say">
-                    <h3>It gets work done</h3>
-                    <svg class="glyph done" viewBox="0 0 200 120" aria-hidden="true"><path class="tick" style="--i: 0" pathLength="1" d="M8 24l12 12 22-24"/><path class="line" style="--i: 0" pathLength="1" d="M66 24h122"/><path class="tick" style="--i: 1" pathLength="1" d="M8 62l12 12 22-24"/><path class="line" style="--i: 1" pathLength="1" d="M66 62h84"/><path class="tick" style="--i: 2" pathLength="1" d="M8 100l12 12 22-24"/><path class="line" style="--i: 2" pathLength="1" d="M66 100h106"/></svg>
-                </div>
-                <article class="show" id="restaurant">
-                    <div class="panel gold" role="group" aria-label="Try the Restaurant Management System">
-                        <ol class="steps" id="steps"><li>Ordering</li><li>Preparing</li><li>Ready</li><li>Paid</li></ol>
-                        <div class="choices" id="menu"></div>
-                        <div class="ticket">
-                            <p><strong>Table T3</strong></p>
-                            <ul id="ticket"></ul>
-                            <p class="total"><span>Total</span> <strong id="total"></strong></p>
+                            </ul>
+                            <p class="why" id="photoWhy" role="status"></p>
+                            <p class="note">Matches words on this page. The real app uses Claude to understand your description.</p>
                         </div>
-                        <p class="sr-only" id="orderStatus" role="status"></p>
-                        <div class="choices"><button type="button" class="next" id="nextStep"></button></div>
+                        <div class="about-it">
+                            <h4>What it does</h4>
+                            <p>A cloud gallery with natural-language AI search, secure sign-in and private storage.</p>
+                            <h4>Built with</h4>
+                            <p>React, AWS Amplify, Cognito, S3, Lambda</p>
+                            <div class="buttons"><a href="https://github.com/Nehareddy1234/PhotoVault" target="_blank" rel="noopener noreferrer" aria-label="PhotoVault code on GitHub">Code on GitHub</a></div>
+                        </div>
                     </div>
-                    <div class="about-it">
-                        <h4>Restaurant Management System</h4>
-                        <p class="what">Takes an order from the table to the kitchen to the bill.</p>
-                        <p>A React web app with tables, a menu, billing, expenses and analytics, deployed on Vercel.</p>
-                        <p class="tech">React, Vite, JavaScript</p>
-                        <div class="buttons"><a class="main" href="https://restaurant-management-system-five-rho.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Restaurant Management System live demo">Live demo</a><a href="https://github.com/Nehareddy1234/Restaurant-management-system" target="_blank" rel="noopener noreferrer" aria-label="Restaurant Management System code on GitHub">Code on GitHub</a></div>
+                </div>
+            </article>
+
+            <article class="project" id="restaurant" aria-labelledby="restaurantName">
+                <div class="wrap">
+                    <h3 id="restaurantName">Restaurant Management System</h3>
+                    <p class="what">Takes an order from the table to the kitchen to the bill.</p>
+                    <div class="show">
+                        <div class="panel gold" role="group" aria-label="Try the Restaurant Management System">
+                            <ol class="steps" id="steps"><li>Ordering</li><li>Preparing</li><li>Ready</li><li>Paid</li></ol>
+                            <div class="choices" id="menu"></div>
+                            <div class="ticket">
+                                <p><strong>Table T3</strong></p>
+                                <ul id="ticket"></ul>
+                                <p class="total"><span>Total</span> <strong id="total"></strong></p>
+                            </div>
+                            <p class="sr-only" id="orderStatus" role="status"></p>
+                            <div class="choices"><button type="button" class="next" id="nextStep"></button></div>
+                        </div>
+                        <div class="about-it">
+                            <h4>What it does</h4>
+                            <p>A React web app with tables, a menu, billing, expenses and analytics, deployed on Vercel.</p>
+                            <h4>Built with</h4>
+                            <p>React, Vite, JavaScript</p>
+                            <div class="buttons"><a class="main" href="https://restaurant-management-system-five-rho.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Restaurant Management System live demo">Live demo</a><a href="https://github.com/Nehareddy1234/Restaurant-management-system" target="_blank" rel="noopener noreferrer" aria-label="Restaurant Management System code on GitHub">Code on GitHub</a></div>
+                        </div>
                     </div>
-                </article>
-            </section>
+                </div>
+            </article>
         </section>
 
         <section id="about">
